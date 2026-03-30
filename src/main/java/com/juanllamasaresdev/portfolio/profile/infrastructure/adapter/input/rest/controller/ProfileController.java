@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -47,8 +48,7 @@ public class ProfileController {
 
     @PostMapping
     public ResponseEntity<ProfileResDTO> createProfile(@Valid @RequestBody ProfileReqDTO profileReqDTO) {
-        return ResponseEntity
-                .ok(ProfileMapper.toResDTO(createProfileUseCase.createProfile(ProfileMapper.toDomain(profileReqDTO))));
+        return new ResponseEntity<>(ProfileMapper.toResDTO(createProfileUseCase.createProfile(ProfileMapper.toDomain(profileReqDTO))), HttpStatus.CREATED);
     }
 
     @GetMapping("/{profileId}")
