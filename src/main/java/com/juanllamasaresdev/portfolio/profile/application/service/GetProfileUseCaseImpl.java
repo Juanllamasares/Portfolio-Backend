@@ -18,6 +18,6 @@ public class GetProfileUseCaseImpl implements GetProfileUseCase {
 
     @Override
     public Optional<Profile> getProfile(UUID profileId) {
-        return Optional.ofNullable(profileRepository.findById(profileId).orElseThrow(() -> new ProfileNotFoundException(profileId)));
+        return Optional.of(profileRepository.findById(profileId).orElseThrow(() -> new ProfileNotFoundException(profileId)));
     }
 }
