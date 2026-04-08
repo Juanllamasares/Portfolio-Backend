@@ -1,7 +1,7 @@
 package com.juanllamasaresdev.portfolio.profile.application.service;
 
 import com.juanllamasaresdev.portfolio.profile.application.usecase.CreateProfileUseCase;
-import com.juanllamasaresdev.portfolio.profile.domain.exception.ProfileAllreadyExistsException;
+import com.juanllamasaresdev.portfolio.profile.domain.exception.ProfileAlreadyExistsException;
 import com.juanllamasaresdev.portfolio.profile.domain.model.Profile;
 import com.juanllamasaresdev.portfolio.profile.domain.repository.ProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ public class CreateProfileUseCaseImpl implements CreateProfileUseCase {
     @Override
     public Profile createProfile(Profile profile) {
         if(!profileRepository.findAll().isEmpty()) {
-            throw new ProfileAllreadyExistsException("Profile already exists");
+            throw new ProfileAlreadyExistsException("Profile already exists");
         }
         return profileRepository.save(profile);
     }

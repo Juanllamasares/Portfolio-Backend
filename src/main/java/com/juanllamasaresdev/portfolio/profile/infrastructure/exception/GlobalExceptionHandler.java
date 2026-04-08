@@ -10,7 +10,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.juanllamasaresdev.portfolio.profile.domain.exception.ProfileAllreadyExistsException;
+import com.juanllamasaresdev.portfolio.profile.domain.exception.ProfileAlreadyExistsException;
 import com.juanllamasaresdev.portfolio.profile.domain.exception.ProfileNotFoundException;
 
 @RestControllerAdvice
@@ -44,8 +44,8 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
     }
 
-    @ExceptionHandler(ProfileAllreadyExistsException.class)
-    public ResponseEntity<Map<String, Object>> handleProfileAllreadyExists(ProfileAllreadyExistsException ex) {
+    @ExceptionHandler(ProfileAlreadyExistsException.class)
+    public ResponseEntity<Map<String, Object>> handleProfileAllreadyExists(ProfileAlreadyExistsException ex) {
         Map<String, Object> body = new HashMap<>();
         body.put("error", "PROFILE_ALREADY_EXISTS");
         body.put("message", ex.getMessage());
